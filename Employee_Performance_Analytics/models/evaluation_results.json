@@ -1,0 +1,37 @@
+{
+  "Random Forest": {
+    "Accuracy": 0.705,
+    "Precision": 0.6722,
+    "Recall": 0.705,
+    "F1-Score": 0.6882,
+    "CV Score": 0.7125
+  },
+  "Gradient Boosting": {
+    "Accuracy": 0.6775,
+    "Precision": 0.6471,
+    "Recall": 0.6775,
+    "F1-Score": 0.661,
+    "CV Score": 0.7094
+  },
+  "Naive Bayes": {
+    "Accuracy": 0.6775,
+    "Precision": 0.6847,
+    "Recall": 0.6775,
+    "F1-Score": 0.6801,
+    "CV Score": 0.6662
+  },
+  "SVM": {
+    "Accuracy": 0.6475,
+    "Precision": 0.64,
+    "Recall": 0.6475,
+    "F1-Score": 0.6415,
+    "CV Score": 0.6756
+  },
+  "Decision Tree": {
+    "Accuracy": 0.575,
+    "Precision": 0.5783,
+    "Recall": 0.575,
+    "F1-Score": 0.5765,
+    "CV Score": 0.6444
+  }
+}

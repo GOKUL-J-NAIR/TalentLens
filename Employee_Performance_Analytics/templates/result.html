@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result – Employee Performance Analytics</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="nav-icon">📊</span>
+            <span class="nav-title">Employee Performance Analytics</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="/">🏠 Predict</a></li>
+            <li><a href="/dashboard">📈 Dashboard</a></li>
+            <li><a href="/about">ℹ️ About</a></li>
+        </ul>
+    </nav>
+
+    {% if error %}
+    <main class="container">
+        <div class="result-card error-card">
+            <div class="error-icon">⚠️</div>
+            <h2>Prediction Error</h2>
+            <p>{{ error }}</p>
+            <a href="/" class="btn btn-primary">← Try Again</a>
+        </div>
+    </main>
+    {% else %}
+    <main class="container">
+        <div class="result-card">
+            <div class="result-header">
+                <h2>🎯 Prediction Result</h2>
+            </div>
+
+            <div class="result-body">
+                <!-- Main Rating Display -->
+                <div class="rating-display" style="border-color: {{ result.color }};">
+                    <div class="rating-stars">{{ result.stars }}</div>
+                    <div class="rating-text" style="color: {{ result.color }};">
+                        {{ result.rating }} Performer
+                    </div>
+                    <div class="confidence-badge" style="background-color: {{ result.color }};">
+                        Confidence: {{ result.confidence }}%
+                    </div>
+                </div>
+
+                <!-- Probability Breakdown -->
+                <div class="probability-section">
+                    <h3>📊 Probability Breakdown</h3>
+                    {% for cls, prob in result.class_probabilities.items() %}
+                    <div class="prob-row">
+                        <span class="prob-label">{{ cls }}</span>
+                        <div class="prob-bar-container">
+                            <div class="prob-bar {% if cls == 'High' %}bar-high{% elif cls == 'Medium' %}bar-medium{% else %}bar-low{% endif %}"
+                                 style="width: {{ prob }}%;"></div>
+                        </div>
+                        <span class="prob-value">{{ prob }}%</span>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <!-- Input Summary -->
+                <div class="input-summary">
+                    <h3>📋 Input Summary</h3>
+                    <div class="summary-grid">
+                        <div class="summary-item">
+                            <span class="summary-label">Age</span>
+                            <span class="summary-value">{{ input_data.age }}</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Gender</span>
+                            <span class="summary-value">{{ input_data.gender }}</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Department</span>
+                            <span class="summary-value">{{ input_data.department }}</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Job Role</span>
+                            <span class="summary-value">{{ input_data.job_role }}</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Education</span>
+                            <span class="summary-value">{{ input_data.education_level }}</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Experience</span>
+                            <span class="summary-value">{{ input_data.years_experience }} yrs</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Salary</span>
+                            <span class="summary-value">${{ input_data.salary }}</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Training Hours</span>
+                            <span class="summary-value">{{ input_data.training_hours }}h</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Projects</span>
+                            <span class="summary-value">{{ input_data.num_projects }}</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Attendance</span>
+                            <span class="summary-value">{{ input_data.attendance }}%</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Overtime</span>
+                            <span class="summary-value">{{ input_data.overtime }}h</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Job Satisfaction</span>
+                            <span class="summary-value">{{ input_data.job_satisfaction }}/10</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Work-Life Balance</span>
+                            <span class="summary-value">{{ input_data.work_life_balance }}/10</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Previous Rating</span>
+                            <span class="summary-value">{{ input_data.prev_rating }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-actions">
+                <a href="/" class="btn btn-primary">🔄 Predict Another</a>
+                <a href="/dashboard" class="btn btn-secondary">📈 View Dashboard</a>
+            </div>
+        </div>
+    </main>
+    {% endif %}
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2026 Employee Performance Analytics | Machine Learning Powered</p>
+    </footer>
+</body>
+</html>

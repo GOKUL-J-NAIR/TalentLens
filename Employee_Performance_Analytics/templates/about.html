@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About – Employee Performance Analytics</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="nav-icon">📊</span>
+            <span class="nav-title">Employee Performance Analytics</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="/">🏠 Predict</a></li>
+            <li><a href="/dashboard">📈 Dashboard</a></li>
+            <li><a href="/about" class="active">ℹ️ About</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <h1 class="page-title">ℹ️ About This Project</h1>
+
+        <div class="about-grid">
+            <!-- Problem Statement -->
+            <div class="about-card">
+                <h2>🎯 Problem Statement</h2>
+                <p>Organizations need to evaluate employee performance accurately to make informed decisions regarding promotions, training, rewards, and workforce planning. Traditional performance evaluation methods can be subjective and time-consuming. This project develops a machine learning model that predicts employee performance ratings based on various employee-related factors.</p>
+            </div>
+
+            <!-- Objectives -->
+            <div class="about-card">
+                <h2>📋 Objectives</h2>
+                <ul>
+                    <li>Predict employee performance ratings</li>
+                    <li>Identify key factors affecting employee performance</li>
+                    <li>Compare multiple machine learning algorithms</li>
+                    <li>Provide HR departments with data-driven insights</li>
+                    <li>Improve workforce management and decision-making</li>
+                </ul>
+            </div>
+
+            <!-- Workflow -->
+            <div class="about-card wide">
+                <h2>⚙️ System Workflow</h2>
+                <div class="workflow-steps">
+                    <div class="workflow-step">
+                        <div class="step-number">1</div>
+                        <div class="step-text">Employee Dataset</div>
+                    </div>
+                    <div class="workflow-arrow">→</div>
+                    <div class="workflow-step">
+                        <div class="step-number">2</div>
+                        <div class="step-text">Data Preprocessing</div>
+                    </div>
+                    <div class="workflow-arrow">→</div>
+                    <div class="workflow-step">
+                        <div class="step-number">3</div>
+                        <div class="step-text">EDA</div>
+                    </div>
+                    <div class="workflow-arrow">→</div>
+                    <div class="workflow-step">
+                        <div class="step-number">4</div>
+                        <div class="step-text">Feature Engineering</div>
+                    </div>
+                    <div class="workflow-arrow">→</div>
+                    <div class="workflow-step">
+                        <div class="step-number">5</div>
+                        <div class="step-text">Model Training</div>
+                    </div>
+                    <div class="workflow-arrow">→</div>
+                    <div class="workflow-step">
+                        <div class="step-number">6</div>
+                        <div class="step-text">Evaluation</div>
+                    </div>
+                    <div class="workflow-arrow">→</div>
+                    <div class="workflow-step">
+                        <div class="step-number">7</div>
+                        <div class="step-text">Prediction</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Algorithms -->
+            <div class="about-card">
+                <h2>🤖 ML Algorithms</h2>
+                <ul>
+                    <li><strong>Decision Tree</strong> – Tree-based classifier with rule-based splitting</li>
+                    <li><strong>Random Forest</strong> – Ensemble of decision trees with bagging</li>
+                    <li><strong>SVM</strong> – Support Vector Machine with RBF kernel</li>
+                    <li><strong>Naive Bayes</strong> – Probabilistic classifier based on Bayes theorem</li>
+                    <li><strong>Gradient Boosting</strong> – Sequential ensemble of weak learners</li>
+                </ul>
+            </div>
+
+            <!-- Features -->
+            <div class="about-card">
+                <h2>📐 Input Features</h2>
+                <div class="feature-tags">
+                    <span class="tag">Age</span>
+                    <span class="tag">Gender</span>
+                    <span class="tag">Department</span>
+                    <span class="tag">Job Role</span>
+                    <span class="tag">Education Level</span>
+                    <span class="tag">Years of Experience</span>
+                    <span class="tag">Salary</span>
+                    <span class="tag">Training Hours</span>
+                    <span class="tag">Number of Projects</span>
+                    <span class="tag">Attendance %</span>
+                    <span class="tag">Overtime Hours</span>
+                    <span class="tag">Job Satisfaction</span>
+                    <span class="tag">Work-Life Balance</span>
+                    <span class="tag">Previous Rating</span>
+                </div>
+            </div>
+
+            <!-- Tech Stack -->
+            <div class="about-card wide">
+                <h2>💻 Technology Stack</h2>
+                <div class="tech-grid">
+                    <div class="tech-item">
+                        <h4>🎨 Frontend</h4>
+                        <p>HTML, CSS, JavaScript</p>
+                    </div>
+                    <div class="tech-item">
+                        <h4>⚙️ Backend</h4>
+                        <p>Python, Flask</p>
+                    </div>
+                    <div class="tech-item">
+                        <h4>🤖 ML</h4>
+                        <p>Scikit-learn, TensorFlow/Keras</p>
+                    </div>
+                    <div class="tech-item">
+                        <h4>📊 Data</h4>
+                        <p>Pandas, NumPy</p>
+                    </div>
+                    <div class="tech-item">
+                        <h4>📈 Visualization</h4>
+                        <p>Matplotlib, Seaborn</p>
+                    </div>
+                    <div class="tech-item">
+                        <h4>🗄️ Storage</h4>
+                        <p>CSV, Joblib (PKL)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2026 Employee Performance Analytics | Machine Learning Powered</p>
+    </footer>
+</body>
+</html>

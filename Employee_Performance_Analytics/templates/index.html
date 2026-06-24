@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Performance Analytics</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="nav-icon">📊</span>
+            <span class="nav-title">Employee Performance Analytics</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="/" class="active">🏠 Predict</a></li>
+            <li><a href="/dashboard">📈 Dashboard</a></li>
+            <li><a href="/about">ℹ️ About</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>🎯 Employee Performance Prediction</h1>
+            <p>Predict employee performance ratings using machine learning. Enter employee details below to get an instant AI-powered performance assessment.</p>
+        </div>
+    </section>
+
+    <!-- Prediction Form -->
+    <main class="container">
+        <form id="predictionForm" action="/predict" method="POST" class="prediction-form">
+            <div class="form-grid">
+                <!-- Personal Info -->
+                <div class="form-section">
+                    <h3 class="section-title">👤 Personal Information</h3>
+                    <div class="form-group">
+                        <label for="age">Age <span class="required">*</span></label>
+                        <input type="number" id="age" name="age" min="18" max="65" value="30" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="gender">Gender <span class="required">*</span></label>
+                        <select id="gender" name="gender" required>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Non-Binary">Non-Binary</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="education_level">Education Level <span class="required">*</span></label>
+                        <select id="education_level" name="education_level" required>
+                            <option value="High School">High School</option>
+                            <option value="Bachelor" selected>Bachelor</option>
+                            <option value="Master">Master</option>
+                            <option value="PhD">PhD</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Job Info -->
+                <div class="form-section">
+                    <h3 class="section-title">💼 Job Information</h3>
+                    <div class="form-group">
+                        <label for="department">Department <span class="required">*</span></label>
+                        <select id="department" name="department" required>
+                            <option value="Sales">Sales</option>
+                            <option value="Engineering" selected>Engineering</option>
+                            <option value="HR">HR</option>
+                            <option value="Marketing">Marketing</option>
+                            <option value="Finance">Finance</option>
+                            <option value="Operations">Operations</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="job_role">Job Role <span class="required">*</span></label>
+                        <select id="job_role" name="job_role" required>
+                            <option value="Junior">Junior</option>
+                            <option value="Mid-Level" selected>Mid-Level</option>
+                            <option value="Senior">Senior</option>
+                            <option value="Lead">Lead</option>
+                            <option value="Manager">Manager</option>
+                            <option value="Director">Director</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="years_experience">Years of Experience <span class="required">*</span></label>
+                        <input type="number" id="years_experience" name="years_experience" min="0" max="50" value="5" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="salary">Annual Salary ($) <span class="required">*</span></label>
+                        <input type="number" id="salary" name="salary" min="20000" max="500000" value="75000" required>
+                    </div>
+                </div>
+
+                <!-- Performance Metrics -->
+                <div class="form-section">
+                    <h3 class="section-title">📊 Performance Metrics</h3>
+                    <div class="form-group">
+                        <label for="training_hours">Training Hours <span class="required">*</span></label>
+                        <input type="number" id="training_hours" name="training_hours" min="0" max="200" value="40" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="num_projects">Number of Projects <span class="required">*</span></label>
+                        <input type="number" id="num_projects" name="num_projects" min="1" max="30" value="5" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="attendance">Attendance (%) <span class="required">*</span></label>
+                        <input type="number" id="attendance" name="attendance" min="50" max="100" step="0.1" value="95" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="overtime">Overtime Hours/Month <span class="required">*</span></label>
+                        <input type="number" id="overtime" name="overtime" min="0" max="50" value="5" required>
+                    </div>
+                </div>
+
+                <!-- Satisfaction Scores -->
+                <div class="form-section">
+                    <h3 class="section-title">😊 Satisfaction Scores</h3>
+                    <div class="form-group">
+                        <label for="job_satisfaction">Job Satisfaction (1-10) <span class="required">*</span></label>
+                        <input type="range" id="job_satisfaction" name="job_satisfaction" min="1" max="10" value="8"
+                               oninput="document.getElementById('js_val').textContent=this.value">
+                        <span id="js_val" class="range-value">8</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="work_life_balance">Work-Life Balance (1-10) <span class="required">*</span></label>
+                        <input type="range" id="work_life_balance" name="work_life_balance" min="1" max="10" value="7"
+                               oninput="document.getElementById('wlb_val').textContent=this.value">
+                        <span id="wlb_val" class="range-value">7</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="prev_rating">Previous Performance Rating <span class="required">*</span></label>
+                        <select id="prev_rating" name="prev_rating" required>
+                            <option value="Low">Low</option>
+                            <option value="Medium" selected>Medium</option>
+                            <option value="High">High</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary" id="predictBtn">
+                    🚀 Predict Performance
+                </button>
+                <button type="reset" class="btn btn-secondary" onclick="resetSliders()">
+                    🔄 Reset
+                </button>
+            </div>
+        </form>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2026 Employee Performance Analytics | Machine Learning Powered</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

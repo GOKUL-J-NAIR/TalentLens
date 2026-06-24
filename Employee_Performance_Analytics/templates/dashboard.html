@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard – Employee Performance Analytics</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="nav-icon">📊</span>
+            <span class="nav-title">Employee Performance Analytics</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="/">🏠 Predict</a></li>
+            <li><a href="/dashboard" class="active">📈 Dashboard</a></li>
+            <li><a href="/about">ℹ️ About</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <h1 class="page-title">📈 Analytics Dashboard</h1>
+
+        <!-- Best Model Banner -->
+        <div class="best-model-banner">
+            <span class="banner-icon">🏆</span>
+            <div class="banner-text">
+                <strong>Best Model:</strong> {{ best_model }}
+                <span class="badge">Accuracy: {{ eval_results[best_model].accuracy }}</span>
+            </div>
+        </div>
+
+        <!-- Model Comparison Table -->
+        <div class="dashboard-section">
+            <h2>🔬 Model Comparison</h2>
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Model</th>
+                            <th>Accuracy</th>
+                            <th>Precision</th>
+                            <th>Recall</th>
+                            <th>F1-Score</th>
+                            <th>CV Score</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for name, metrics in eval_results.items() %}
+                        <tr class="{% if name == best_model %}best-row{% endif %}">
+                            <td>
+                                {{ name }}
+                                {% if name == best_model %}<span class="crown">👑</span>{% endif %}
+                            </td>
+                            <td>{{ metrics.accuracy }}</td>
+                            <td>{{ metrics.precision }}</td>
+                            <td>{{ metrics.recall }}</td>
+                            <td>{{ metrics.f1_score }}</td>
+                            <td>{{ metrics.cv_score }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Visualizations -->
+        <div class="dashboard-section">
+            <h2>📊 Exploratory Data Analysis</h2>
+            <div class="plots-grid">
+                <div class="plot-card">
+                    <h3>Target Distribution</h3>
+                    <img src="{{ url_for('static', filename='plots/target_distribution.png') }}" alt="Target Distribution">
+                </div>
+                <div class="plot-card">
+                    <h3>Department Performance</h3>
+                    <img src="{{ url_for('static', filename='plots/department_performance.png') }}" alt="Department Performance">
+                </div>
+                <div class="plot-card wide">
+                    <h3>Correlation Heatmap</h3>
+                    <img src="{{ url_for('static', filename='plots/correlation_heatmap.png') }}" alt="Correlation Heatmap">
+                </div>
+                <div class="plot-card">
+                    <h3>Satisfaction vs Performance</h3>
+                    <img src="{{ url_for('static', filename='plots/satisfaction_vs_performance.png') }}" alt="Satisfaction vs Performance">
+                </div>
+                <div class="plot-card">
+                    <h3>Age Distribution</h3>
+                    <img src="{{ url_for('static', filename='plots/age_distribution.png') }}" alt="Age Distribution">
+                </div>
+                <div class="plot-card">
+                    <h3>Salary vs Performance</h3>
+                    <img src="{{ url_for('static', filename='plots/salary_vs_performance.png') }}" alt="Salary vs Performance">
+                </div>
+                <div class="plot-card">
+                    <h3>Feature Importance</h3>
+                    <img src="{{ url_for('static', filename='plots/feature_importance.png') }}" alt="Feature Importance">
+                </div>
+                <div class="plot-card wide">
+                    <h3>Model Comparison</h3>
+                    <img src="{{ url_for('static', filename='plots/model_comparison.png') }}" alt="Model Comparison">
+                </div>
+                <div class="plot-card wide">
+                    <h3>Confusion Matrices</h3>
+                    <img src="{{ url_for('static', filename='plots/confusion_matrices.png') }}" alt="Confusion Matrices">
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2026 Employee Performance Analytics | Machine Learning Powered</p>
+    </footer>
+</body>
+</html>
